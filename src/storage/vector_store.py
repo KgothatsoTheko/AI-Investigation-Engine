@@ -17,7 +17,7 @@ class QdrantVectorStore:
     def __init__(
         self,
         database_path: Path | str,
-        collection_name: str = "investigation_chunks",
+        collection_name: str = "investigation_chunks_384",
         use_remote: bool | None = None,
     ):
         database_path = Path(database_path).expanduser().resolve()

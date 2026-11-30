@@ -148,7 +148,7 @@ def main() -> None:
     )
     vector_store = QdrantVectorStore(
         database_path=QDRANT_PATH,
-        collection_name="investigation_chunks",
+        collection_name="investigation_chunks_384",
     )
 
     rows = []

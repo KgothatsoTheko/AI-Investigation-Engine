@@ -34,7 +34,7 @@ def main() -> int:
 
     source = QdrantClient(path=str(local_path))
     destination = QdrantClient(url=url, api_key=api_key or None, timeout=120)
-    collection_name = "investigation_chunks"
+    collection_name = "investigation_chunks_384"
 
     try:
         if not source.collection_exists(collection_name):

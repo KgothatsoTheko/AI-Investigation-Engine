@@ -56,7 +56,7 @@ def main() -> None:
 
     store = QdrantVectorStore(
         database_path=QDRANT_PATH,
-        collection_name="investigation_chunks",
+        collection_name="investigation_chunks_384",
     )
 
     total_indexed = 0

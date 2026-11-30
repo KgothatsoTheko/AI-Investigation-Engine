@@ -67,7 +67,7 @@ def semantic_results(client: QdrantClient, encoder: TextEncoder, question: str, 
     vector = encoder.encode_query(question)
     vector = vector.tolist() if hasattr(vector, "tolist") else list(vector)
     response = client.query_points(
-        collection_name="investigation_chunks",
+        collection_name="investigation_chunks_384",
         query=vector,
         limit=limit,
         with_payload=True,
