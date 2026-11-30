@@ -7,8 +7,7 @@ Unlike a basic document chatbot, the AI Investigation Engine combines semantic s
 ## Live Demo and Project
 
 - **Live Application:** https://ai-investigation-engine.streamlit.app/
-- **GitHub Repository:** https://github.com/KgothatsoTheko/AI-Investigation-Engine
-- **Video Demonstration:** https://www.loom.com/share/04abb120c3e74d42981553c3ef45b5ee
+- **Video Demonstration:** https://www.loom.com/share/8d10d27dba944cc9817e292e46ec19f4
 
 **Deployment verification — 29 October 2026:** The live application successfully displayed 67,507 connected vector chunks and 67,507 keyword records, with hosted PostgreSQL and remote Qdrant configured.
 
