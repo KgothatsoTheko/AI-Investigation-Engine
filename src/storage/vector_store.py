@@ -1,3 +1,4 @@
+
 import os
 import uuid
 from pathlib import Path
@@ -11,16 +12,7 @@ PROJECT_DATA_DIR = (PROJECT_ROOT / "data" / "processed").resolve()
 
 
 class QdrantVectorStore:
-    """Qdrant vector store with safe separation between app and test databases.
-
-    The application's persistent indexes under PROJECT_DATA_DIR use Qdrant
-    Cloud when QDRANT_URL is configured. Temporary/custom paths (including
-    pytest tmp_path directories) always use local Qdrant unless use_remote=True
-    is explicitly supplied.
-
-    This prevents tests that call recreate_collection() from deleting or
-    modifying production collections.
-    """
+    """Qdrant vector store with safe separation between app and test databases."""
 
     def __init__(
         self,
@@ -37,8 +29,6 @@ class QdrantVectorStore:
         api_key = os.getenv("QDRANT_API_KEY", "").strip() or None
 
         if use_remote is None:
-            # Only the app's normal persistent data directory is remote by
-            # default. pytest tmp_path and other custom paths remain local.
             try:
                 database_path.relative_to(PROJECT_DATA_DIR)
                 use_remote = True
@@ -53,6 +43,7 @@ class QdrantVectorStore:
                     "QDRANT_URL is configured for remote storage, but "
                     "QDRANT_API_KEY is missing."
                 )
+
             self.client = QdrantClient(
                 url=self.remote_url,
                 api_key=api_key,
@@ -106,6 +97,7 @@ class QdrantVectorStore:
                 distance=models.Distance.COSINE,
             ),
         )
+
         self._ensure_document_id_index()
 
     def ensure_collection(self, vector_size: int) -> None:
@@ -121,12 +113,14 @@ class QdrantVectorStore:
                     distance=models.Distance.COSINE,
                 ),
             )
+
             self._ensure_document_id_index()
             return
 
         info = self.client.get_collection(
             collection_name=self.collection_name
         )
+
         existing_vectors = info.config.params.vectors
         existing_size = getattr(existing_vectors, "size", None)
 
@@ -159,6 +153,7 @@ class QdrantVectorStore:
 
         for chunk, embedding in zip(chunks, embeddings):
             chunk_id = chunk.get("chunk_id")
+
             if not chunk_id:
                 raise ValueError("Every chunk must have a chunk_id.")
 
@@ -204,6 +199,7 @@ class QdrantVectorStore:
             limit=limit,
             with_payload=True,
         )
+
         return response.points
 
     def count_points(self) -> int:
@@ -212,6 +208,7 @@ class QdrantVectorStore:
             collection_name=self.collection_name,
             exact=True,
         )
+
         return int(result.count)
 
     def delete_document_except_chunks(
@@ -252,11 +249,13 @@ class QdrantVectorStore:
 
             for point in points:
                 payload = point.payload or {}
+
                 if payload.get("chunk_id") not in keep_chunk_ids:
                     point_ids_to_delete.append(point.id)
 
             if next_offset is None:
                 break
+
             offset = next_offset
 
         if point_ids_to_delete:

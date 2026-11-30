@@ -29,13 +29,26 @@ class UploadIndexer:
 
         self.vector_store = QdrantVectorStore(
             database_path=self.data_dir / "qdrant_uploads",
-            collection_name="uploaded_chunks",
+            collection_name="uploaded_chunks_384",
         )
+        
+        storage_backend = os.getenv(
+            "UPLOAD_STORAGE_BACKEND", "auto"
+        ).strip().lower()
+
         database_url = (
             os.getenv("SUPABASE_DB_URL", "").strip()
             or os.getenv("DATABASE_URL", "").strip()
         )
-        if database_url:
+
+        if storage_backend == "postgres" or (
+            storage_backend == "auto" and database_url
+        ):
+            if not database_url:
+                raise RuntimeError(
+                    "PostgreSQL selected, but no database URL is configured."
+                )
+
             self.keyword_index = PostgresKeywordIndex(
                 database_url=database_url,
                 source_type="uploaded",
