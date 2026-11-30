@@ -77,7 +77,7 @@ class HybridEvidenceRetriever:
         if remote_qdrant or upload_vector_path.exists():
             candidate_store = QdrantVectorStore(
                 database_path=upload_vector_path,
-                collection_name="uploaded_chunks",
+                collection_name="uploaded_chunks_384",
             )
             if candidate_store.has_collection():
                 self.upload_vector_store = candidate_store
