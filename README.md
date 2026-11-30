@@ -265,7 +265,7 @@ When hosted services are configured, the application uses Qdrant Cloud and Postg
 ### 6. Start the Application
 
 ```bash
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
 Open the local URL printed in your terminal, normally:
